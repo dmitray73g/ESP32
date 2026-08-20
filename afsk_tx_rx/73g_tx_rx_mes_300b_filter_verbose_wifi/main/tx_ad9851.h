@@ -37,3 +37,9 @@ void tx_ad9851_wait_idle(void);
 
 /* Manual keying, e.g. to hold the radio up across several blocks. */
 void tx_ad9851_ptt(bool key);
+
+#if defined(TX_ISR_PROFILING)
+/* ISR profiling helpers (enabled with TX_ISR_PROFILING) */
+void tx_ad9851_get_isr_stats(uint32_t *max_cycles, uint32_t *last_cycles, uint32_t *count);
+void tx_ad9851_print_isr_stats(void);
+#endif
